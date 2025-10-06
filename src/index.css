@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* High-End Art Gallery Design System */
+
+@layer base {
+  :root {
+    /* Gallery Core Colors - Museum Quality */
+    --background: 32 8% 97%;
+    --foreground: 0 0% 15%;
+    
+    --surface: 32 10% 95%;
+    --surface-foreground: 0 0% 15%;
+    
+    /* Cards and Overlays - Pure Gallery White */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+    
+    /* Primary - Deep Charcoal */
+    --primary: 0 0% 15%;
+    --primary-foreground: 32 8% 97%;
+    
+    /* Secondary - Gallery Neutral */
+    --secondary: 32 6% 92%;
+    --secondary-foreground: 0 0% 15%;
+    
+    /* Muted Tones - Sophisticated Beige */
+    --muted: 32 6% 92%;
+    --muted-foreground: 0 0% 45%;
+    
+    /* Accent - Warm Gallery Tone */
+    --accent: 32 15% 75%;
+    --accent-foreground: 0 0% 15%;
+    
+    /* Destructive */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Borders and Inputs - Subtle Gallery Lines */
+    --border: 32 6% 88%;
+    --input: 32 6% 88%;
+    --ring: 32 15% 75%;
+    
+    /* Gallery Gradients - Canvas & Paper Textures */
+    --gradient-canvas: linear-gradient(135deg, hsl(32 8% 98%) 0%, hsl(32 6% 96%) 50%, hsl(32 8% 97%) 100%);
+    --gradient-paper: linear-gradient(180deg, hsl(32 8% 97%) 0%, hsl(32 10% 95%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(32 15% 75%) 0%, hsl(32 20% 65%) 100%);
+    --gradient-frame: linear-gradient(135deg, hsl(0 0% 15%) 0%, hsl(0 0% 25%) 100%);
+    
+    /* Gallery Shadows - Soft Museum Lighting */
+    --shadow-artwork: 0 8px 32px -8px hsl(0 0% 0% / 0.12);
+    --shadow-frame: 0 4px 20px -4px hsl(0 0% 0% / 0.08);
+    --shadow-subtle: 0 2px 8px -2px hsl(0 0% 0% / 0.06);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-feature-settings: 'kern', 'liga', 'clig', 'calt';
+    font-variant-numeric: lining-nums;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--gradient-canvas);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  /* Gallery Typography */
+  .font-display {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .font-serif {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .font-body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  /* Gallery Animations - Subtle & Refined */
+  .animate-fade-in {
+    animation: galleryFadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-up {
+    animation: gallerySlideUp 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-float {
+    animation: gentleFloat 6s ease-in-out infinite;
+  }
+
+  /* Refined Hover Effects */
+  .hover-lift {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px -12px hsl(0 0% 0% / 0.15);
+  }
+
+  /* Gallery Frame Effect */
+  .artwork-frame {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(0 0% 98%) 0%, hsl(0 0% 96%) 100%);
+    border: 1px solid hsl(32 6% 88%);
+    box-shadow: var(--shadow-frame);
+  }
+  
+  .artwork-frame::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: var(--gradient-frame);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.8;
+  }
+
+  /* Gallery Glass Effect */
+  .gallery-glass {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  /* Canvas Texture */
+  .canvas-texture {
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,.05) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  /* Refined Gradient Text */
+  .gallery-accent-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  /* Gallery Keyframes - Refined Animations */
+  @keyframes galleryFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes gallerySlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  
+  /* Gallery Spacing Utilities */
+  .gallery-spacing {
+    padding: clamp(2rem, 8vw, 8rem) clamp(1.5rem, 6vw, 6rem);
+  }
+  
+  .artwork-spacing {
+    margin: clamp(1.5rem, 4vw, 4rem) 0;
+  }
+}
